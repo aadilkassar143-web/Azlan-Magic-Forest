@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azlan Magic Forest</title>
+<style>
+body{margin:0;background:#123b20;color:white;font-family:Arial;text-align:center}
+h1{color:gold}
+canvas{display:block;width:100%;height:65vh;background:linear-gradient(#63b8e8,#174d26)}
+button{padding:15px 25px;margin:8px;border:0;border-radius:12px;font-size:18px}
+</style>
+</head>
+<body>
+<h1>AZLAN MAGIC FOREST</h1>
+<canvas id="game"></canvas>
+<h2 id="coins">🪙 Coins: 0</h2>
+<button onclick="move(-1)">⬅️</button>
+<button onclick="move(1)">➡️</button>
+<button onclick="jump()">JUMP</button>
+<script>
+const c=document.getElementById("game");
+const ctx=c.getContext("2d");
+c.width=800;c.height=500;
+let x=400,y=350,coins=0;
+function draw(){
+ctx.clearRect(0,0,800,500);
+ctx.fillStyle="#17652b";ctx.fillRect(0,350,800,150);
+for(let i=0;i<8;i++){
+ctx.font="55px Arial";ctx.fillText("🌳",i*110,300);
+}
+ctx.font="65px Arial";ctx.fillText("👦",x,y);
+ctx.font="35px Arial";ctx.fillText("🐒",x+65,y+5);
+ctx.font="30px Arial";ctx.fillText("🪙",600,330);
+requestAnimationFrame(draw);
+}
+function move(n){x=Math.max(0,Math.min(730,x+n*30));}
+function jump(){y=220;setTimeout(()=>y=350,500);}
+draw();
+</script>
+</body>
+</html>
